@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار ياسمين</title>
+<meta name="claude:search" content="اختبار تفاعلي في كيمياء ٤، الفصل الثالث: الأحماض والقواعد، فيه أربعون سؤال اختيار من متعدد مع شرح لكل إجابة. يمشي سؤال سؤال، وفيه شريط تقدم بألوان ورقة تباع الشمس، ورسائل تشجيع لطيفة، وفي آخره النتيجة ومراجعة الأخطاء. يشبه بطاقات المذاكرة ومراجعة التحصيلي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, playful, warm — a love note that also teaches chemistry
+   IDEA: a strip of litmus paper; every answer dips it and the colour moves
+   PICTURE: the question card itself, sitting on a litmus strip progress bar
+   COLOUR and TYPE: rose dominant, litmus blue support, gold accent; Lalezar titles, Tajawal text
+   LAYOUT: one calm centred column; start, question, result screens */
+:root{color-scheme:light dark;--bg:light-dark(#fff1f4,#1c0e14);--card:light-dark(#ffffff,#2a1620);--ink:light-dark(#3a1424,#fbe8ef);--soft:light-dark(#8a5a6c,#c9a3b2);--rose:light-dark(#d6386f,#ff6f9f);--rose2:light-dark(#ffe0ea,#3d1d2a);--blue:light-dark(#2f63cf,#7fa6ff);--blue2:light-dark(#e3ecff,#1b2540);--gold:#f2b134;--ok:light-dark(#1f8a5b,#5fd49b);--okbg:light-dark(#e2f6ec,#123224);--bad:light-dark(#c0392b,#ff8a7a);--badbg:light-dark(#fde6e3,#3a1714);--line:light-dark(#f3cdd9,#46263a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2{font-family:Lalezar,Tajawal,sans-serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:720px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px) 64px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.hero{text-align:center;padding-top:12px}
+.hero svg{width:min(260px,70vw);height:auto;display:block;margin:0 auto 8px}
+.hero h1{font-size:clamp(38px,8vw,54px);color:var(--rose)}
+.hero .sub{color:var(--soft);margin:6px 0 0}
+.note{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 24px;margin:26px 0 22px;box-shadow:0 10px 30px -18px rgba(214,56,111,.45);text-align:start}
+.note p{margin:0 0 8px}.note p:last-child{margin:0}
+.note .sig{color:var(--rose);font-weight:700}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.mode{border:2px solid var(--line);background:var(--card);border-radius:18px;padding:16px 18px;text-align:start;min-height:44px;transition:border-color .2s,transform .2s}
+.mode:hover{border-color:var(--rose);transform:translateY(-2px)}
+.mode b{display:block;font-size:19px;color:var(--rose)}
+.mode span{color:var(--soft);font-size:15px}
+.chk{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:16px;color:var(--soft);font-size:15px}
+.chk input{width:20px;height:20px;accent-color:var(--rose)}
+</style>
+<section id="start" class="hero">
+  <svg viewBox="0 0 260 170" aria-hidden="true">
+    <defs>
+      <linearGradient id="flask" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8fb5"/><stop offset="1" stop-color="#d6386f"/></linearGradient>
+      <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset="1" stop-color="#ffe0ea" stop-opacity=".7"/></linearGradient>
+    </defs>
+    <ellipse cx="130" cy="160" rx="70" ry="7" fill="#d6386f" opacity=".15"/>
+    <path d="M112 20h36v38l42 78c6 12-2 22-14 22H84c-12 0-20-10-14-22l42-78z" fill="url(#glass)" stroke="#d6386f" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M92 100h76l18 36c5 10-1 18-11 18H85c-10 0-16-8-11-18z" fill="url(#flask)"/>
+    <path d="M130 140c-14-10-22-17-22-26 0-6 5-10 10-10 5 0 9 3 12 7 3-4 7-7 12-7 5 0 10 4 10 10 0 9-8 16-22 26z" fill="#fff"/>
+    <rect x="106" y="12" width="48" height="12" rx="6" fill="#d6386f"/>
+    <circle cx="150" cy="86" r="5" fill="#ff8fb5"/><circle cx="118" cy="74" r="3.5" fill="#ff8fb5"/>
+    <g fill="#f2b134"><path d="M40 50l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/><path d="M214 34l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>
+    <g fill="#ff6f9f"><path d="M214 102c-8-6-12-10-12-15 0-3 3-6 6-6 3 0 5 2 6 4 1-2 3-4 6-4 3 0 6 3 6 6 0 5-4 9-12 15z"/><path d="M48 118c-6-4-9-7-9-11 0-3 2-4 4-4s4 1 5 3c1-2 3-3 5-3s4 1 4 4c0 4-3 7-9 11z"/></g>
+  </svg>
+  <h1>اختبار ياسمين ♡</h1>
+  <p class="sub">كيمياء ٤ · الفصل الثالث: الأحماض والقواعد</p>
+
+  <div class="note">
+    <p>يا أحلى ياسمين في الدنيا،</p>
+    <p>سويت لك هالاختبار عشان تذاكرين وأنتِ مبتسمة. كل سؤال تحلينه صح = قلب، وكل غلطة = فرصة نتعلم منها سوا، ما فيه شي اسمه فشل معك.</p>
+    <p>أنتِ أذكى مما تتوقعين، وأنا فخور فيك قبل ما تبدين حتى.</p>
+    <p class="sig">— من حبيبك اللي يشجعك دايم ♡</p>
+  </div>
+
+  <div class="modes">
+    <button class="mode" data-n="40"><b>الاختبار كامل</b><span>٤٠ سؤال من الحقيبة كلها</span></button>
+    <button class="mode" data-n="10"><b>جولة سريعة</b><span>١٠ أسئلة عشوائية، دلع ومراجعة</span></button>
+  </div>
+  <label class="chk"><input type="checkbox" id="shuf" checked> رتّب الأسئلة عشوائيًا</label>
+</section>
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;font-size:15px;color:var(--soft)}
+.top b{color:var(--ink)}
+.hearts{color:var(--rose);font-weight:700;white-space:nowrap}
+.strip{height:16px;border-radius:999px;background:var(--rose2);overflow:hidden;border:1px solid var(--line);margin-bottom:6px}
+.strip i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e0457b,#b76bd0,#3b6fd8);transition:width .4s}
+.strip-l{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,4vw,32px);box-shadow:0 18px 40px -24px rgba(214,56,111,.5)}
+.qn{display:inline-block;background:var(--rose2);color:var(--rose);font-weight:800;border-radius:999px;padding:3px 14px;font-size:14px;margin-bottom:12px}
+.q{font-size:clamp(20px,3.6vw,24px);font-weight:700;line-height:1.5;margin:0 0 20px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:start;border:2px solid var(--line);background:transparent;border-radius:16px;padding:12px 14px;min-height:52px;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--rose);background:var(--rose2)}
+.opt .l{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--rose2);color:var(--rose);font-weight:800;font-size:15px;direction:ltr}
+.opt .t{direction:auto}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok .l{background:var(--ok);color:#fff}
+.opt.no{border-color:var(--bad);background:var(--badbg)}.opt.no .l{background:var(--bad);color:#fff}
+.fb{margin-top:18px;border-radius:18px;padding:14px 18px}
+.fb.ok{background:var(--okbg)}.fb.no{background:var(--badbg)}
+.fb .msg{font-weight:800;margin:0 0 4px}
+.fb.ok .msg{color:var(--ok)}.fb.no .msg{color:var(--bad)}
+.fb .why{margin:0;font-size:16px}
+.nav{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:12px 26px;min-height:48px;font-weight:800;background:var(--rose);color:#fff;box-shadow:0 8px 18px -10px var(--rose)}
+.btn.ghost{background:transparent;color:var(--rose);border:2px solid var(--rose);box-shadow:none}
+.btn:hover{filter:brightness(1.06)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+</style>
+<section id="quiz" class="hide">
+  <div class="top"><span>سؤال <b id="cur">1</b> من <b id="tot">40</b></span><span class="hearts" id="hc">♡ 0</span></div>
+  <div class="strip" aria-hidden="true"><i id="bar"></i></div>
+  <div class="strip-l"><span>البداية</span><span>ورقة تباع الشمس تتلوّن معك</span><span>النهاية</span></div>
+  <div class="card">
+    <span class="qn" id="qsrc"></span>
+    <p class="q" id="qt"></p>
+    <div class="opts" id="opts"></div>
+    <div class="fb hide" id="fb"><p class="msg" id="fbm"></p><p class="why" id="fbw"></p></div>
+    <div class="nav"><button class="btn hide" id="next">السؤال اللي بعده ←</button><button class="btn ghost" id="quit">إنهاء الاختبار</button></div>
+  </div>
+</section>
+
+<style>
+.res{text-align:center}
+.ring{width:190px;height:190px;margin:0 auto 18px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .n{position:absolute;inset:0;display:grid;place-content:center;font-family:Lalezar,Tajawal;font-size:46px;color:var(--rose);line-height:1}
+.ring .n small{font-family:Tajawal;font-size:15px;color:var(--soft)}
+.res h2{font-size:clamp(30px,6vw,42px);color:var(--rose);margin-bottom:10px}
+.res .say{max-width:520px;margin:0 auto 20px}
+.res .nav{justify-content:center}
+.rev{margin-top:30px;text-align:start}
+.rev h3{font-size:20px;margin:0 0 12px}
+.ri{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin-bottom:10px}
+.ri p{margin:0 0 4px}.ri .a{color:var(--ok);font-weight:700}.ri .y{color:var(--bad)}.ri .w{color:var(--soft);font-size:15px;margin:0}
+.allok{background:var(--okbg);color:var(--ok);border-radius:18px;padding:16px;font-weight:700;text-align:center}
+</style>
+<section id="result" class="res hide">
+  <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--rose2)" stroke-width="10"/><circle id="arc" cx="50" cy="50" r="44" fill="none" stroke="var(--rose)" stroke-width="10" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="276.5" style="transition:stroke-dashoffset 1s"/></svg><div class="n"><span id="pct">0%</span><small id="frac"></small></div></div>
+  <h2 id="rt"></h2>
+  <p class="say" id="rs"></p>
+  <div class="nav"><button class="btn" id="again">اختبار جديد</button><button class="btn ghost" id="redo">أعيد الأسئلة اللي غلطت فيها</button></div>
+  <div class="rev" id="rev"></div>
+</section>
+
+<style>
+.fly{position:fixed;pointer-events:none;color:var(--rose);font-size:26px;animation:up 1.4s ease-out forwards;z-index:9}
+@keyframes up{from{opacity:1;transform:translateY(0) scale(.6)}to{opacity:0;transform:translateY(-160px) scale(1.4)}}
+</style>
+</div>
+
+<script>
+{
+const Q=[
+["المواد المترددة مثل الماء تسلك سلوك:",["الغاز","الأحماض والقواعد","الحمض","القاعدة"],1,"المواد الأمفوتيرية تتفاعل كحمض مرة وكقاعدة مرة."],
+["إذا كانت قيمة pH لمشروب تساوي 0.2 فأي العبارات الآتية صحيحة؟",["المشروب أقرب للتعادل","المشروب حمضي","المشروب قاعدي","pOH = 10"],1,"لأن pH أقل من 7 فهو حمضي، و pOH = 14 − 0.2 = 13.8 مو 10."],
+["تعريف القاعدة حسب أرهينيوس:",["تستقبل زوجًا من الإلكترونات","تنتج H⁺","تنتج OH⁻ في الماء","تمنح زوجًا من الإلكترونات"],2,"قاعدة أرهينيوس مادة فيها هيدروكسيد وتتفكك في الماء وتعطي OH⁻."],
+["إذا كان pOH أقل من 2 فإن المحلول يعتبر:",["ملح","متعادل","حمض","قاعدة"],3,"pOH < 2 يعني pH > 12، يعني قاعدي قوي."],
+["تفاعل حمض مع قاعدة واستعمال أحدهما لمعرفة تركيز الآخر يسمى:",["المحلول المنظم","الترويق","التقطير","المعايرة"],3,"هذي هي المعايرة: محلول معلوم التركيز يكشف تركيز المجهول."],
+["تتغير قيمة pH عند تخفيف المحاليل الآتية (عدا):",["NaCl","NaOH","HCl","CH₃COOH"],0,"NaCl ملح متعادل، فيبقى pH له تقريبًا 7 حتى لو خففناه (حسب مفتاح الحقيبة)."],
+["إذا كان [H⁺] = 10⁻¹¹ فإن المحلول يكون:",["حمضي","قاعدي","متعادل","مشبع"],1,"pH = 11 وهو أكبر من 7، إذن قاعدي."],
+["إذا كان pH = 6 فاحسبي pOH:",["9","7","8","10"],2,"pOH = 14 − 6 = 8."],
+["يمكن أن يكون pH للحمض القوي:",["4","7","1","14"],2,"الأحماض القوية قيمة pH لها قريبة من الصفر أو 1."],
+["أي مما يأتي قاعدة لويس؟",["NaOH","NH₃","HCl","NH₄⁺"],1,"NH₃ عنده زوج إلكترونات حر يمنحه، وهذا تعريف قاعدة لويس."],
+["قيمة ثابت تأين الماء Kw تساوي:",["1 × 10⁻¹⁴","1 × 10⁻⁷","1 × 10⁻¹⁰","1 × 10¹⁴"],0,"Kw = [H⁺][OH⁻] = 1 × 10⁻¹⁴ عند 25°C."],
+["يرمز لثابت تأين القاعدة بالرمز:",["Ka","Kf","Kb","Kc"],2,"Kb للقاعدة (base)، و Ka للحمض (acid)."],
+["عند نقطة التكافؤ يكون:",["[OH⁻] = [H⁺]","[OH⁻] > [H⁺]","[OH⁻] < [H⁺]","pH > 7"],0,"عند التكافؤ تتساوى المولات حسب مفتاح الحقيبة: [OH⁻] = [H⁺]."],
+["المحلول اللي يوضع في السحاحة أثناء المعايرة يسمى المحلول:",["المتعادل","الحامضي","القياسي","المنظم"],2,"المحلول القياسي هو المحلول معلوم التركيز."],
+["جميع المواد التالية تستخدم في الكشف عن الأحماض والقواعد ما عدا:",["الفينولفثالين","البروموثيمول","الميثانول","الميثيل الأحمر"],2,"الميثانول كحول وليس كاشف."],
+["عند نقطة نهاية المعايرة:",["يغير الكاشف لونه","pH = 7 دائمًا","[H⁺] = 7 دائمًا","لا يتغير لون الكاشف"],0,"نقطة النهاية هي اللحظة اللي يتغير فيها لون الكاشف."],
+["تفاعل الأملاح مع الماء يدعى:",["تعادل","تصبن","تميؤ","اختزال"],2,"التميؤ = تفاعل أيونات الملح مع الماء."],
+["ينتج من تفاعل حمض قوي مع قاعدة قوية:",["ملح قاعدي وماء","ملح حامضي وماء","ملح متعادل وماء","ماء فقط"],2,"قوي + قوي = ملح متعادل + ماء."],
+["في محاليل الأملاح الحامضية نجد أن:",["pH = 7","pH > 7","pH < 7","pOH = 7"],2,"الملح الحامضي يعطي محلول حمضي، يعني pH أقل من 7."],
+["المحاليل التي تقاوم التغير في pH عند إضافة كميات محددة من الأحماض والقواعد:",["المحاليل المنظمة","المحاليل المشبعة","المحاليل المخففة","المحاليل القياسية"],0,"هذا تعريف المحلول المنظم (Buffer)."],
+["قدرة المحلول المنظم على استيعاب حمض أو قاعدة دون تغيير pH تسمى:",["فاعلية المحلول المنظم","سعة المحلول المنظم","كثافة المحلول المنظم","نشاطية المحلول المنظم"],1,"اسمها سعة المحلول المنظم."],
+["يتميأ NH₄⁺ ويعطي:",["NH₃ + H₃O⁺","NH₃ + OH⁻","NH₄⁺ + OH⁻","NH₃ + H₂O"],0,"NH₄⁺ يمنح بروتون للماء فيتكون أيون الهيدرونيوم H₃O⁺."],
+["أي مما يلي يعد ملحًا قاعديًا؟",["KCl","CH₃COOK","NH₄Cl","KNO₃"],1,"CH₃COOK من قاعدة قوية (KOH) وحمض ضعيف (CH₃COOH)."],
+["احسبي Ka لمحلول حمض HX تركيزه 0.0091 وله pOH = 11.32:",["1 × 10⁻¹⁹","1.8 × 10⁻⁵","6.3 × 10⁻⁴","4.7 × 10⁻¹¹"],2,"pH = 14 − 11.32 = 2.68، [H⁺] = 10⁻²·⁶⁸ ≈ 2.1 × 10⁻³، Ka = [H⁺]² ÷ (0.0091 − 0.0021) ≈ 6.3 × 10⁻⁴."],
+["تصنف المواد المانحة لأيونات الهيدروجين الموجبة بأنها:",["أحماض","قواعد","أملاح","مواد مترددة"],0,"هذا تعريف حمض برونستد – لوري."],
+["المادة الأمفوتيرية فيما يلي هي:",["NH₃","H₂O","HF","HCl"],1,"الماء يتصرف كحمض وكقاعدة."],
+["طعمها مر:",["المحاليل الحمضية","المحاليل المتعادلة","المحاليل القاعدية","المحاليل المترددة"],2,"القواعد طعمها مر وملمسها زلق، والأحماض حامضة."],
+["محاليل القواعد تحول لون ورقة تباع الشمس من:",["الأزرق إلى الأحمر","الأحمر إلى الأخضر","الأحمر إلى الأصفر","الأحمر إلى الأزرق"],3,"القاعدة تزرّق ورقة تباع الشمس الحمراء."],
+["الأنهيدريد الحمضي يتحد مع الماء فينتج:",["قاعدة","مادة متعادلة","حمض","مادة مترددة"],2,"أنهيدريد حمضي + ماء = حمض."],
+["يقاس الرقم الهيدروجيني باستخدام:",["ورق تباع الشمس","المانومتر","الهيدروميتر","مقياس فنتوري"],0,"الباقي أدوات للضغط والكثافة."],
+["تفاعل التعادل من تفاعلات:",["التكوين","الإحلال المزدوج","الإحلال البسيط","الاحتراق"],1,"الحمض والقاعدة يتبادلون الأيونات = إحلال مزدوج."],
+["وفقًا لمبدأ لوشاتلييه، إضافة حمض إلى المحلول المنظم تجعل pH:",["لا تتغير (تقريبًا)","تزيد","تقل","تتضاعف"],0,"المحلول المنظم يقاوم التغير في pH."],
+["أملاح تنتج محاليل قاعدية تنتج عن:",["قاعدة ضعيفة وحمض قوي","قاعدة قوية وحمض ضعيف","قاعدة قوية وحمض قوي","قاعدة ضعيفة وحمض ضعيف"],1,"الأقوى يغلب: قاعدة قوية + حمض ضعيف = ملح قاعدي."],
+["إذا كانت قيمة pH لكريم البشرة 5.2 فإن pOH تساوي:",["5.2","13","8.8","14"],2,"pOH = 14 − 5.2 = 8.8."],
+["خليط من حمض ضعيف مع قاعدته المرافقة:",["المحلول القياسي","المحلول المنظم","المحلول القاعدي","المحلول الحمضي"],1,"هذا هو تركيب المحلول المنظم."],
+["حمض لويس:",["يمنح إلكترونات","يستقبل إلكترونات","يعطي H⁺","يستقبل H⁺"],1,"حمض لويس يستقبل زوج إلكترونات، والقاعدة تمنحه."],
+["مادة تتأين كليًا في الماء وتعطي أيونات الهيدرونيوم H₃O⁺:",["قاعدة ضعيفة","قاعدة قوية","حمض ضعيف","حمض قوي"],3,"تأين كلي + H₃O⁺ = حمض قوي."],
+["احسبي [H⁺] في عصير ليمون رقمه الهيدروجيني 2.37:",["3.4 × 10⁻³","3.3 × 10⁻³","4.3 × 10⁻³","4.3 × 10³"],2,"[H⁺] = 10⁻²·³⁷ ≈ 4.3 × 10⁻³."],
+["المحاليل الحمضية:",["طعمها مر","لا توصل الكهرباء","توصل الكهرباء","ملمسها زلق"],2,"فيها أيونات فتوصل الكهرباء."],
+["إذا كان [H⁺] = 10⁻⁵ أوجدي الرقم الهيدروجيني pH:",["2","4","5","9"],2,"pH = −log(10⁻⁵) = 5."]
+];
+const YES=["صح يا عبقريتي! ♡","يا بعد قلبي، جبتيها!","ذكية وحلوة، وش تبين أكثر؟","برافو يا كيميائيتي الصغيرة!","كذا يا ياسمين! فخور فيك","صح صح صح! قلب لك ♡","أنتِ والكيمياء صرتوا أصحاب","مخك يلمع زي عيونك"];
+const NO=["ولا يهمك يا حلوة، شوفي الشرح:","قريبة! حتى الأذكياء يغلطون","عادي يا قلبي، هالمرة نتعلمها:","لا تزعلين، المرة الجاية لك","فداك الغلط، ركزي هنا:"];
+const $=id=>document.getElementById(id);
+const L=["أ","ب","ج","د"];
+let set=[],i=0,score=0,wrong=[],locked=false;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const ltr=s=>/[A-Za-z0-9⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺₀-₉×]/.test(s)&&!/[؀-ۿ]/.test(s);
+function show(id){for(const s of["start","quiz","result"])$(s).classList.toggle("hide",s!==id);scrollTo({top:0,behavior:"smooth"})}
+function begin(idx){
+  set=idx.map(n=>{const q=Q[n];const order=shuffle([0,1,2,3]);return{n,q:q[0],o:order.map(k=>q[1][k]),c:order.indexOf(q[2]),w:q[3]}});
+  i=0;score=0;wrong=[];$("tot").textContent=set.length;show("quiz");render();
+}
+function render(){
+  const s=set[i];locked=false;
+  $("cur").textContent=i+1;$("hc").textContent="♡ "+score;
+  $("bar").style.width=(i/set.length*100)+"%";
+  $("qsrc").textContent=s.n<33?"تدريبات التحصيلي · "+(s.n+1):"اختبار الفصل · "+(s.n-32);
+  $("qt").textContent=s.q;
+  $("opts").innerHTML=s.o.map((t,k)=>`<button class="opt" data-k="${k}"><span class="l">${L[k]}</span><span class="t${ltr(t)?" ltr":""}">${t}</span></button>`).join("");
+  $("fb").classList.add("hide");$("next").classList.add("hide");
+}
+function answer(k,el){
+  if(locked)return;locked=true;
+  const s=set[i],ok=k===s.c,btns=$("opts").querySelectorAll(".opt");
+  btns.forEach(b=>b.disabled=true);btns[s.c].classList.add("ok");
+  if(ok){score++;burst(el)}else{btns[k].classList.add("no");wrong.push({s,k})}
+  $("hc").textContent="♡ "+score;
+  $("fb").className="fb "+(ok?"ok":"no");
+  $("fbm").textContent=ok?pick(YES):pick(NO);
+  $("fbw").textContent=(ok?"":"الإجابة الصحيحة: "+s.o[s.c]+" — ")+s.w;
+  $("next").textContent=i===set.length-1?"شوفي نتيجتك ♡":"السؤال اللي بعده ←";
+  $("next").classList.remove("hide");$("next").focus({preventScroll:true});
+}
+function burst(el){
+  const r=el.getBoundingClientRect();
+  for(let k=0;k<6;k++){const h=document.createElement("span");h.className="fly";h.textContent="♥";
+    h.style.left=(r.left+r.width*Math.random())+"px";h.style.top=(r.top+r.height/2)+"px";h.style.animationDelay=(k*.08)+"s";
+    document.body.appendChild(h);setTimeout(()=>h.remove(),1800)}
+}
+function finish(){
+  const done=wrong.length+score,tot=set.length,p=Math.round(score/tot*100);
+  show("result");$("bar").style.width="100%";
+  $("pct").textContent=p+"%";$("frac").textContent=score+" من "+tot;
+  requestAnimationFrame(()=>$("arc").style.strokeDashoffset=276.5*(1-score/tot));
+  let t,s;
+  if(p>=90){t="يا عبقريتي!";s="درجة كاملة تقريبًا، أنتِ جاهزة للتحصيلي وأكثر. ياسمين والكيمياء قصة حب ثانية بعد قصتنا ♡"}
+  else if(p>=75){t="ممتازة يا قلبي!";s="مستواك حلو مرة، كم سؤال بس وتقفلينها. راجعي اللي تحت وارجعي اكسريه."}
+  else if(p>=50){t="ماشية صح يا حلوة";s="الأساس عندك موجود، والباقي مراجعة بسيطة. أنا متأكد إن المرة الجاية بتطيرين فيها."}
+  else{t="ولا يهمك أبد";s="كل الأذكياء بدوا من هنا. اقري الشرح تحت بهدوء، وأعيدي الأسئلة اللي غلطتي فيها، وتذكري إني فخور فيك مهما صار ♡"}
+  if(done<tot)s="خلصتي "+done+" من "+tot+" سؤال. "+s;
+  $("rt").textContent=t;$("rs").textContent=s;
+  $("redo").classList.toggle("hide",!wrong.length);
+  const rev=$("rev");rev.innerHTML="";
+  if(!wrong.length){rev.innerHTML='<div class="allok">ولا غلطة! تستاهلين هدية ♡</div>';return}
+  const h=document.createElement("h3");h.textContent="نراجع سوا ("+wrong.length+")";rev.appendChild(h);
+  for(const {s,k} of wrong){const d=document.createElement("div");d.className="ri";
+    const a=document.createElement("p");a.textContent=s.q;a.style.fontWeight="700";
+    const y=document.createElement("p");y.className="y";y.textContent="إجابتك: "+s.o[k];
+    const c=document.createElement("p");c.className="a";c.textContent="الصحيح: "+s.o[s.c];
+    const w=document.createElement("p");w.className="w";w.textContent=s.w;
+    d.append(a,y,c,w);rev.appendChild(d)}
+}
+document.querySelectorAll(".mode").forEach(b=>b.addEventListener("click",()=>{
+  const n=+b.dataset.n;let idx=Q.map((_,k)=>k);
+  if(n<idx.length||$("shuf").checked)idx=shuffle(idx);
+  begin(idx.slice(0,n));
+}));
+$("opts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(b)answer(+b.dataset.k,b)});
+$("next").addEventListener("click",()=>{if(i<set.length-1){i++;render()}else finish()});
+$("quit").addEventListener("click",finish);
+$("again").addEventListener("click",()=>show("start"));
+$("redo").addEventListener("click",()=>begin(shuffle(wrong.map(w=>w.s.n))));
+document.addEventListener("keydown",e=>{
+  if($("quiz").classList.contains("hide"))return;
+  const m={"1":0,"2":1,"3":2,"4":3}[e.key];
+  if(m!==undefined&&!locked){answer(m,$("opts").children[m])}
+});
+}
+</script>
+</body>
+</html>
